@@ -83,11 +83,13 @@ function sidePath({ forkZ, side, turn, leg, hairpin, merge, gap, boards }) {
 //            one per photo in SIDES[name].boards
 // Bureau: to the left at the first crossroads; three boards, left / right / left, then the group
 // photo in the middle of the road at the end.
-// Inscription: to the right at the second crossroads; a single final board.
+// Inscription: to the right at the second crossroads; the resources guide on the left, then the
+// sign of the membership form at the end.
 export const SIDE_PATHS = {
   bureau: sidePath({ forkZ: -52.36, side: 1, turn: 15, leg: 46, hairpin: 10, merge: 15, gap: 13,
     boards: [[9, 1], [23, -1], [37, 1]] }),
-  inscription: sidePath({ forkZ: -150, side: -1, turn: 15, leg: 14, hairpin: 8, merge: 15, gap: 12, boards: [] }),
+  inscription: sidePath({ forkZ: -150, side: -1, turn: 15, leg: 28, hairpin: 8, merge: 15, gap: 12,
+    boards: [[12, 1]] }),
 };
 // Scroll screens in each side road's layer: intro, one per board, the final board, the way back.
 export const SIDE_SCREENS = Object.fromEntries(Object.entries(SIDE_PATHS).map(([k, p]) => [k, p.boards.length + 2 + EXIT_SCREENS]));

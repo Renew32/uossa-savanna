@@ -1197,8 +1197,8 @@ html[data-chapter="5"] .shade{background-color:#06170b44}
 .branch-card{margin:0;width:min(400px,86vw);padding:22px 24px;background:#0c2219d9;border:1px solid #e8bd6f55;backdrop-filter:blur(8px);box-shadow:0 24px 60px #03100a80}
 .branch-card figcaption{font-size:15px;line-height:1.6}
 .branch-count{display:block;font-size:10px;letter-spacing:.18em;color:var(--gold);margin-bottom:10px}
-.branch-card button,.branch-actions a{display:inline-block;margin-top:16px;padding:11px 16px;background:#173c2d;border:1px solid #d6b66a99;color:var(--cream);font-size:12px;text-decoration:none;cursor:pointer;transition:background .25s}
-.branch-card button:hover,.branch-actions a:hover{background:#28523d}
+.branch-card button,.branch-link,.branch-actions a{display:inline-block;margin-top:16px;padding:11px 16px;background:#173c2d;border:1px solid #d6b66a99;color:var(--cream);font-size:12px;text-decoration:none;cursor:pointer;transition:background .25s}
+.branch-card button:hover,.branch-link:hover,.branch-actions a:hover{background:#28523d}
 .branch-photo{display:none;width:100%;height:auto;margin-bottom:14px;border:1px solid #e6c88555}
 .branch-intro{align-items:center}
 .branch-card.intro{width:min(560px,90vw);background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0}
@@ -1282,14 +1282,14 @@ a,button{touch-action:manipulation}
 @media(hover:none){
  .fork-arrow.left:hover .fork-circle,.fork-arrow.right:hover .fork-circle,.fork-arrow.straight:hover .fork-circle{transform:none;background:#0f2a1fcc}
  .route-fork a:hover{transform:none;background:#112c22db}
- .branch-card button:hover,.branch-actions a:hover{background:#173c2d}
+ .branch-card button:hover,.branch-link:hover,.branch-actions a:hover{background:#173c2d}
  .route-back:hover,.routes-panel a:hover{background:transparent}
  .header-link:hover{background:none;border-color:#e6d5b24d}
  .motion-button:hover,.instagram-link:hover{border-color:#d8c39530;color:inherit}
 }
-.fork-arrow:active,.route-fork a:active,.branch-card button:active,.branch-actions a:active,.path-action:active,.route-back:active,
+.fork-arrow:active,.route-fork a:active,.branch-card button:active,.branch-link:active,.branch-actions a:active,.path-action:active,.route-back:active,
 .motion-button:active,.instagram-link:active,.header-link:active,.routes-panel a:active,.board-lightbox button:active,.journey-link:active{transform:scale(.97);filter:brightness(1.15)}
-.fork-arrow,.route-fork a,.branch-card button,.branch-actions a,.motion-button,.instagram-link,.header-link,.board-lightbox button{transition:transform .12s,filter .12s,background .25s}
+.fork-arrow,.route-fork a,.branch-card button,.branch-link,.branch-actions a,.motion-button,.instagram-link,.header-link,.board-lightbox button{transition:transform .12s,filter .12s,background .25s}
 
 /* ── Phones: legible small labels and 44 px touch targets ── */
 @media(max-width:760px){
@@ -1305,7 +1305,7 @@ a,button{touch-action:manipulation}
  .motion-button{min-height:44px;padding:8px 14px}
  .instagram-link{min-width:44px;min-height:44px;justify-content:center}
  .route-back{min-height:44px}
- .branch-card button,.branch-actions a,.branch-actions button{min-height:44px}
+ .branch-card button,.branch-link,.branch-actions a,.branch-actions button{min-height:44px}
  .routes-panel a{min-height:44px;align-items:center}
  .board-lightbox button{min-height:44px}
  .brand,.journey-link{min-height:44px}

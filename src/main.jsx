@@ -8,7 +8,7 @@ import "lenis/dist/lenis.css";
 // the text of the page can paint without waiting for the largest script.
 const sceneModule = import("./scene.js");
 import { START_Z, END_Z, TRAVEL, FORK_Z, JOIN_Z, SIDE_PATHS, SIDE_SCREENS, EXIT_SCREENS } from "./route.js";
-import { LOGO, INSTAGRAM, MEMBERSHIP_FORM, CHAPTERS, chapterIds, chapterIndex, BUREAU_PHOTOS, SIDES, SIDE_ROADS } from "./content.js";
+import { LOGO, INSTAGRAM, MEMBERSHIP_FORM, RESOURCE_GUIDE, CHAPTERS, chapterIds, chapterIndex, BUREAU_PHOTOS, SIDES, SIDE_ROADS } from "./content.js";
 import "./style.css";
 // Chapters, side roads, photos and links are in content.js; the shape of the roads in route.js.
 // Guide (in French): docs/GUIDE-CHEMINS.md.
@@ -843,6 +843,15 @@ function App() {
             <p className="body-copy">Le formulaire permet aussi de proposer votre aide comme bénévole.</p>
             <span className="branch-hint"><span className="circle-arrow" aria-hidden="true">↓</span>SCROLLEZ POUR LONGER LE CHEMIN</span>
           </div>
+        </section>
+        <section className={`branch-stop ${SIDE_PATHS.inscription.boards[0].side > 0 ? 'card-right' : 'card-left'}`}>
+          <figure className="branch-card">
+            <figcaption>
+              <span className="branch-count">EN CHEMIN</span>
+              {SIDES.inscription.boards[0].alt}.
+            </figcaption>
+            <a className="branch-link" href={RESOURCE_GUIDE} target="_blank" rel="noopener noreferrer">Ouvrir le guide (PDF) <span aria-hidden="true">↗︎</span></a>
+          </figure>
         </section>
         <section className="branch-stop branch-finale">
           <div className="branch-card finale long-title">

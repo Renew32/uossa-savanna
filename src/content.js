@@ -9,6 +9,8 @@ export const asset = (path) => import.meta.env.BASE_URL + path;
 export const INSTAGRAM = "https://www.instagram.com/uossa.aesuo/";
 export const MEMBERSHIP_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdVQuKM8SwVUPYUUSURm9zUutTQMpb09Y5CgUI9p-yBa1WDDg/viewform?pli=1";
 export const LOGO = asset("uossa-logo-2026.jpg");
+// Student resources guide (PDF on Google Drive), on a board along the inscription road.
+export const RESOURCE_GUIDE = "https://drive.google.com/file/d/1g_fb4xSsvxseUMVhK23Pj2zdBW4h0HId/view";
 
 // Chapters of the main road, in the order of the journey. `id` is the #anchor of the matching
 // <section> in main.jsx; `label` is shown in the bottom bar and the chapter rail.
@@ -39,7 +41,8 @@ export const BUREAU_PHOTOS = [
 //   label     name in the « Les chemins » menu; arrow: its arrow there
 //   tagline   small line above the name in the « autres chemins » cards
 //   signpost  the two arrows painted on the signpost at the crossroads (left, right)
-//   boards    photos on the boards along the road, in order (one per board in route.js)
+//   boards    the boards along the road, in order (one per board in route.js): a photo (src, alt),
+//             or a painted sign (sign: title, subtitle, year) with a link (href)
 //   finale    the board at the end of the road: a photo, or a painted sign (title, subtitle, year)
 export const SIDES = {
   bureau: {
@@ -53,7 +56,10 @@ export const SIDES = {
     fork: "votre-place", join: "ensemble",
     label: "Inscription & recensement", arrow: "→", tagline: "REJOINDRE",
     signpost: { left: "LA ROUTE", right: "INSCRIPTION" },
-    boards: [],
+    boards: [
+      { sign: { title: "LE GUIDE", subtitle: "DES RESSOURCES", year: "2026–2027" },
+        alt: "Le guide des ressources étudiantes 2026–2027", href: RESOURCE_GUIDE },
+    ],
     finale: { sign: { title: "INSCRIPTION", subtitle: "& RECENSEMENT", year: "2026–2027" } },
   },
 };

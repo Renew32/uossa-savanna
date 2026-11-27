@@ -32,7 +32,7 @@ Publication : voir « Publier sur GitHub Pages » dans `README.md`.
 ## 3. Changer un texte, un lien ou une photo
 
 - **Texte d’un chapitre** : dans `src/main.jsx`, chercher la phrase et la modifier. Les grands titres animés s’écrivent `<Kinetic text="PLUS QU’UNE ASSO." />` (une ligne par `Kinetic`, `italic` pour la ligne dorée en italique).
-- **Lien Instagram ou formulaire** : `INSTAGRAM` et `MEMBERSHIP_FORM` dans `src/content.js`.
+- **Lien Instagram, formulaire ou guide des ressources** : `INSTAGRAM`, `MEMBERSHIP_FORM` et `RESOURCE_GUIDE` dans `src/content.js`.
 - **Photo** : remplacer le fichier dans `public/` en gardant le même nom, ou changer le chemin dans `src/content.js` (`BUREAU_PHOTOS`). Format conseillé : **WebP, 1080 × 607 px** (c’est le format des panneaux).
 - **Flèche ↗** : dans `main.jsx`, chaque ↗ est suivi d’un caractère invisible (U+FE0E) qui empêche l’iPhone d’afficher un emoji bleu. Pour ajouter une flèche, copier-coller une flèche existante plutôt que la taper.
 
@@ -85,7 +85,7 @@ Exemple testé : une route « Nos événements » qui part à gauche d’un nouv
 1. **Un seul nom partout.** Le nom de la route (ici `evenements`, sans accent ni espace) doit être identique dans `content.js` (`SIDES`), `route.js` (`SIDE_PATHS`), `main.jsx` (`<SideLayer id="evenements">`, `data-side="evenements"` sur le bouton du carrefour, `id="evenements-road-title"` sur son titre) et dans l’adresse (`#evenements`).
 2. **Une route par carrefour.** Le chapitre de départ (`fork`) ne sert qu’à une seule route annexe.
 3. **Les routes se suivent sans se croiser.** Une route annexe doit partir *après* que la précédente a rejoint la route principale : son chapitre de départ vient après le chapitre d’arrivée (`join`) de la précédente, et son `forkZ` est plus loin sur la route.
-4. **Un panneau = une photo.** Le nombre de panneaux dans `route.js` est égal au nombre de photos dans `content.js`, et au nombre d’arrêts dans la page.
+4. **Un panneau = une entrée de `boards`.** Le nombre de panneaux dans `route.js` est égal au nombre d’entrées de `boards` dans `content.js` (photos ou panneaux peints), et au nombre d’arrêts dans la page.
 
 ### Étape 1 — Le contenu (`src/content.js`)
 
@@ -97,8 +97,10 @@ evenements: {
   label: "Nos événements", arrow: "←",        // nom et flèche dans le menu « Les chemins »
   tagline: "PARTICIPER",                      // petite ligne au-dessus du nom dans les cartes
   signpost: { left: "ÉVÉNEMENTS", right: "LA ROUTE" }, // panneau indicateur 3D au carrefour
-  boards: [                                   // une photo par panneau, dans l’ordre
-    { src: asset("evenements/01.webp"), alt: "Soirée d’accueil 2026" },
+  boards: [                                   // un panneau par entrée, dans l’ordre
+    { src: asset("evenements/01.webp"), alt: "Soirée d’accueil 2026" },   // une photo…
+    // { sign: { title: "LE PROGRAMME", subtitle: "DE L’ANNÉE", year: "2026–2027" },
+    //   alt: "Le programme de l’année", href: "https://…" },              // …ou un panneau peint avec un lien
   ],
   finale: { photo: asset("evenements/fin.webp") },  // panneau du bout : une photo…
   // finale: { sign: { title: "ÉVÉNEMENTS", subtitle: "& ACTIVITÉS", year: "2026–2027" } },  // …ou un panneau peint avec le logo
@@ -121,7 +123,7 @@ evenements: sidePath({ forkZ: -240, side: 1, turn: 15, leg: 22, hairpin: 8, merg
 | `forkZ` | Où la route quitte la route principale. La route principale part de 35 et avance vers les nombres négatifs. | bureau −52,4 · inscription −150 |
 | `side` | `1` = part à gauche, `-1` = part à droite. | bureau 1 · inscription −1 |
 | `turn` | Rayon du virage de sortie. | 15 |
-| `leg` | Longueur de la ligne droite qui porte les panneaux. Elle doit contenir tous les panneaux. | bureau 46 · inscription 14 |
+| `leg` | Longueur de la ligne droite qui porte les panneaux. Elle doit contenir tous les panneaux. | bureau 46 · inscription 28 |
 | `hairpin` | Rayon du demi-tour au bout. | 8 à 10 |
 | `merge` | Rayon du virage de retour sur la route principale. | 15 |
 | `gap` | Distance entre la fin de la ligne droite et le panneau final. | 12 à 13 |
@@ -212,6 +214,7 @@ Tout le reste se met à jour automatiquement : le menu « Les chemins », les ca
 
 - **Déplacer un panneau** : changer sa distance dans `boards` (`route.js`), en gardant la ligne droite (`leg`) assez longue.
 - **Ajouter un panneau au bureau** : ajouter la photo à la fin de `BUREAU_PHOTOS` (`content.js`), avec sa légende dans `alt` ; les panneaux du bureau en sont tirés. Puis ajouter un `[distance, côté]` dans `SIDE_PATHS.bureau.boards` (`route.js`), allonger `leg` d’environ 14, et ajouter le numéro de la photo dans `branchOrder` (`main.jsx`), avant le `0` final (par exemple `[1, 2, 3, 4, 0]`). Les cartes du bureau sont générées à partir de cette liste.
+- **Le guide des ressources** (route de l’inscription) : c’est un panneau peint. Son lien est `RESOURCE_GUIDE` en haut de `content.js`, et le texte du panneau est dans `SIDES.inscription.boards`. Sa carte (« EN CHEMIN », bouton « Ouvrir le guide (PDF) ») est dans le `<SideLayer id="inscription">` de `main.jsx`. Pour changer de guide l’an prochain, il suffit de remplacer le lien et l’année.
 - **Changer le carrefour de départ** : changer `fork` dans `content.js` *et* `forkZ` dans `route.js`, puis déplacer les boutons du carrefour dans la bonne section.
 
 ## 7. En cas de problème

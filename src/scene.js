@@ -114,7 +114,7 @@ vec3 clay=mix(vec3(.42,.255,.12),vec3(.67,.445,.25),grain*.5+coarse*.25);clay-=(
   for(const [name,path] of paths){
     path.boards.forEach((b,i)=>{
       const a=path.at(b.s,{}),x=a.x+a.dz*lateral*b.side,z=a.z-a.dx*lateral*b.side,face=path.at(b.s-9,{}),eye=path.at(b.s-11,{});
-      boards.push({name,x,z,width:4.4,post:1.15,faceX:face.x,faceZ:face.z,src:SIDES[name].boards[i].src,s:b.s,side:b.side});
+      boards.push({name,x,z,width:4.4,post:1.15,faceX:face.x,faceZ:face.z,src:SIDES[name].boards[i].src||null,sign:SIDES[name].boards[i].sign,s:b.s,side:b.side});
       cones.push({ax:eye.x,az:eye.z,bx:x,bz:z,r:2.9});
     });
     const f=path.finale,end=SIDES[name].finale,look=end.photo?FINALE_LOOK.photo:FINALE_LOOK.sign,width=look.width;
